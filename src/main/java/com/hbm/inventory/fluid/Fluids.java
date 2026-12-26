@@ -45,6 +45,8 @@ public class Fluids {
 	public static FluidType HOTSTEAM;
 	public static FluidType SUPERHOTSTEAM;
 	public static FluidType ULTRAHOTSTEAM;
+	public static FluidType UNBOILABLEWATER;
+	public static FluidType UNBOILABLEWATER_HOT;
 	public static FluidType COOLANT;
 	public static FluidType COOLANT_HOT;
 	public static FluidType PERFLUOROMETHYL;
@@ -185,6 +187,7 @@ public class Fluids {
 	public static FluidType THORIUM_SALT_DEPLETED;
 	public static FluidType FULLERENE;
 	public static FluidType STELLAR_FLUX;
+	public static FluidType INFINITY_FLUX;
 	public static FluidType VITRIOL;
 	public static FluidType SLOP;
 	public static FluidType LYE;
@@ -194,7 +197,7 @@ public class Fluids {
 	public static FluidType TITANIUM_TETRACHLORIDE;
 	public static FluidType CONCRETE;
 	public static FluidType DHC;
-
+	
 	/* Legacy names for compatibility purposes */
 	@Deprecated public static FluidType ACID;	//JAOPCA uses this, apparently
 
@@ -264,7 +267,9 @@ public class Fluids {
 		HOTSTEAM =				new FluidType("HOTSTEAM",			0xE7D6D6, 4, 0, 0, EnumSymbol.NONE).setTemp(300).addTraits(GASEOUS, UNSIPHONABLE);
 		SUPERHOTSTEAM =			new FluidType("SUPERHOTSTEAM",		0xE7B7B7, 4, 0, 0, EnumSymbol.NONE).setTemp(450).addTraits(GASEOUS, UNSIPHONABLE);
 		ULTRAHOTSTEAM =			new FluidType("ULTRAHOTSTEAM",		0xE39393, 4, 0, 0, EnumSymbol.NONE).setTemp(600).addTraits(GASEOUS, UNSIPHONABLE);
-		COOLANT =				new FluidType("COOLANT",			0xd8fcff, 1, 0, 0, EnumSymbol.NONE).addTraits(LIQUID);
+		UNBOILABLEWATER =		new FluidType("UNBOILABLEWATER",	0x5959F0, 0, 0, 0, EnumSymbol.NONE).addTraits(LIQUID, UNSIPHONABLE);
+		UNBOILABLEWATER_HOT =	new FluidType("UNBOILABLEWATER_HOT",0xF06F59, 0, 0, 0, EnumSymbol.NONE).settemp(600).addTraits(LIQUID, UNSIPHONABLE);
+		COOLANT =				new FluidType("COOLANT",			0xd8fcff, 1, 0, 0, EnumSymbol.NONE).setTemp(-70).addTraits(LIQUID);
 		LAVA =					new FluidType("LAVA",				0xFF3300, 4, 0, 0, EnumSymbol.NOWATER).setTemp(1200).addTraits(LIQUID, VISCOUS);
 		DEUTERIUM =				new FluidType("DEUTERIUM",			0x0000FF, 3, 4, 0, EnumSymbol.NONE).addContainers(new CD_Gastank(0x0000FF, 0xFFFFFF)).addTraits(new FT_Flammable(5_000), new FT_Combustible(FuelGrade.HIGH, 10_000), GASEOUS);
 		TRITIUM =				new FluidType("TRITIUM",			0x000099, 3, 4, 0, EnumSymbol.RADIATION).addContainers(new CD_Gastank(0x000099, 0xE9FFAA)).addTraits(new FT_Flammable(5_000), new FT_Combustible(FuelGrade.HIGH, 10_000), GASEOUS, new FT_VentRadiation(0.001F));
@@ -334,7 +339,7 @@ public class Fluids {
 		GASOLINE_LEADED =		new FluidType("GASOLINE_LEADED",	0x445772, 1, 2, 0, EnumSymbol.NONE).addContainers(new CD_Canister(0x2F775A)).addTraits(new FT_Flammable(400_000), new FT_Combustible(FuelGrade.HIGH, 1_500_000), LIQUID, P_FUEL_LEADED);
 		COALGAS_LEADED =		new FluidType("COALGAS_LEADED",		0x445772, 1, 2, 0, EnumSymbol.NONE).addContainers(new CD_Canister(0x1E155F)).addTraits(new FT_Flammable(75_000), new FT_Combustible(FuelGrade.MEDIUM, 250_000), LIQUID, P_FUEL_LEADED);
 		SULFURIC_ACID =			new FluidType("SULFURIC_ACID",		0xB0AA64, 3, 0, 2, EnumSymbol.ACID).addTraits(new FT_Corrosive(50), LIQUID);
-		COOLANT_HOT =			new FluidType("COOLANT_HOT",		0x99525E, 1, 0, 0, EnumSymbol.NONE).setTemp(600).addTraits(LIQUID);
+		COOLANT_HOT =			new FluidType("COOLANT_HOT",		0x99525E, 1, 0, 0, EnumSymbol.NONE).setTemp(900).addTraits(LIQUID);
 		MUG =					new FluidType("MUG",				0x4B2D28, 0, 0, 0, EnumSymbol.NONE).addTraits(DELICIOUS, LIQUID);
 		MUG_HOT =				new FluidType("MUG_HOT",			0x6B2A20, 0, 0, 0, EnumSymbol.NONE).setTemp(500).addTraits(DELICIOUS, LIQUID);
 		WOODOIL =				new FluidType("WOODOIL",			0x847D54, 2, 2, 0, EnumSymbol.NONE).addContainers(new CD_Canister(0xBF7E4F)).addTraits(LIQUID, VISCOUS, P_OIL);
@@ -415,6 +420,8 @@ public class Fluids {
 		AIRBLAST =				new FluidType("AIRBLAST",			0xFFDADA, 0, 3, 0, EnumSymbol.NONE).setTemp(1_200).addTraits(GASEOUS);
 		FLUE =					new FluidType("FLUE",				0x131313, 1, 4, 1, EnumSymbol.NONE).addContainers(new CD_Gastank(0xFF4545, 0xFFE97F)).addTraits(new FT_Flammable(25_000), GASEOUS, new FT_Polluting().burn(PollutionType.SOOT, SOOT_GAS).release(PollutionType.SOOT, SOOT_GAS * 5));
 		TITANIUM_TETRACHLORIDE =new FluidType(156, "TITANIUM_TETRACHLORIDE",0xDBF796, 3, 0, 2, EnumSymbol.NOWATER).addContainers(new CD_Canister(0xE1E549)).addTraits(LIQUID);
+		INFINITY_FLUX = 	    new FluidType(157, "INFINITY_FLUX", 0x3E5BED, 6, 0, 6, EnumSymbol.ANTIMATTER).setTemp(2_147_483_647).addTraits(ANTI, GASEOUS, PLASMA); // If this doesnt work so god help mei will kill this earth
+
 		
 		// ^ ^ ^ ^ ^ ^ ^ ^
 		//ADD NEW FLUIDS HERE
@@ -446,6 +453,8 @@ public class Fluids {
 		metaOrder.add(SPENTSTEAM);
 		//coolants
 		metaOrder.add(CARBONDIOXIDE);
+		metaOrder.add(UNBOILABLEWATER);
+		metaOrder.add(UNBOILABLEWATER_HOT);
 		metaOrder.add(COOLANT);
 		metaOrder.add(COOLANT_HOT);
 		metaOrder.add(PERFLUOROMETHYL);
@@ -588,7 +597,8 @@ public class Fluids {
 		metaOrder.add(ENDERJUICE);
 		//plasma-esque
 		metaOrder.add(STELLAR_FLUX);
-		//plasma
+		metaOrder.add(INFINITY_FLUX);
+		//plasma (why is this still here)
 		metaOrder.add(PLASMA_DT);
 		metaOrder.add(PLASMA_HD);
 		metaOrder.add(PLASMA_HT);
@@ -649,8 +659,11 @@ public class Fluids {
 		HOTCRACKOIL.addTraits(new FT_Coolable(CRACKOIL, 1, 1, 10).setEff(CoolingType.HEATEXCHANGER, 1.0D));
 		HOTCRACKOIL_DS.addTraits(new FT_Coolable(CRACKOIL_DS, 1, 1, 10).setEff(CoolingType.HEATEXCHANGER, 1.0D));
 
-		COOLANT.addTraits(new FT_Heatable().setEff(HeatingType.HEATEXCHANGER, 1.0D).setEff(HeatingType.PWR, 1.0D).setEff(HeatingType.ICF, 1.0D).addStep(300, 1, COOLANT_HOT, 1));
-		COOLANT_HOT.addTraits(new FT_Coolable(COOLANT, 1, 1, 300).setEff(CoolingType.HEATEXCHANGER, 1.0D));
+		UNBOILABLEWATER.addTraits(new FT_Heatable().setEff(HeatingType.HEATEXCHANGER, 1.0D).setEff(HeatingType.PWR, 1.0D).setEff(HeatingType.ICF, 1.0D).addStep(300, 1, COOLANT_HOT, 1));
+		UNBOILABLEWATER_HOT.addTraits(new FT_Coolable(UNBOILABLEWATER, 1, 1, 300).setEff(CoolingType.HEATEXCHANGER, 1.0D));
+
+		COOLANT.addTraits(new FT_Heatable().setEff(HeatingType.HEATEXCHANGER, 1.5D).setEff(HeatingType.PWR, 1.5D).setEff(HeatingType.ICF, 1.25D).addStep(450, 1, COOLANT_HOT, 1));
+		COOLANT_HOT.addTraits(new FT_Coolable(COOLANT, 1, 1, 450).setEff(CoolingType.HEATEXCHANGER, 1.5D));
 
 		PERFLUOROMETHYL_COLD.addTraits(new FT_Heatable().setEff(HeatingType.PA, 1.0D).addStep(300, 1, PERFLUOROMETHYL, 1));
 		PERFLUOROMETHYL.addTraits(new FT_Heatable().setEff(HeatingType.HEATEXCHANGER, 1.0D).setEff(HeatingType.PWR, 1.0D).setEff(HeatingType.ICF, 1.0D).addStep(300, 1, PERFLUOROMETHYL_HOT, 1));
