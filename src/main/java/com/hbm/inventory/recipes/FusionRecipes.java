@@ -30,6 +30,9 @@ public class FusionRecipes extends GenericRecipes<FusionRecipe> {
 	public void registerDefaults() {
 		
 		long solenoid = 25_000;
+		long solenoidAmat = 50_000;
+		long solenoidSchrab = 75_000;
+		long solenoidWatz = 100_000;
 		double breederCapacity = TileEntityFusionBreeder.capacity;
 		
 		// mostly for breeding helium and tritium, energy gains are enough to ignite TH4
@@ -40,6 +43,14 @@ public class FusionRecipes extends GenericRecipes<FusionRecipe> {
 				.setPower(solenoid).setDuration(100)
 				.inputFluids(new FluidStack(Fluids.DEUTERIUM, 20))
 				.outputFluids(new FluidStack(Fluids.HELIUM4, 1_000))); // akshuyally it should be helium-3 muh realisme
+
+		// Babys first Antimatter-doped version
+		this.register((FusionRecipe) new FusionRecipe("fus.amat_dd").setInputEnergy(750_000).setOutputEnergy(1_750_000).setOutputFlux(breederCapacity / 1) // NOT BALANCED
+				.setRGB(1F, 0.4F, 0.4F) // EVEN MORE RED RAHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+				.setNamed().setIcon(new ItemStack(ModItems.gas_full, 1, Fluids.DEUTERIUM.getID()))
+				.setPower(solenoidAmat).setDuration(100)
+				.inputFluids(new FluidStack(Fluids.DEUTERIUM, 20, 2))
+				.outputFluids(new FluidStack(Fluids.HELIUM4, 1_000)));
 		
 		// early fuel
 		// 5MHE/s to 20MHE/s
@@ -108,7 +119,7 @@ public class FusionRecipes extends GenericRecipes<FusionRecipe> {
 				.setRGB(0.2F, 1F, 0.2F) // what do you think?
 				.setNamed().setIcon(new ItemStack(ModItems.fluid_icon, 1, Fluids.BALEFIRE.getID()))
 				.setPower(solenoid).setDuration(100)
-				.inputFluids(new FluidStack(Fluids.BALEFIRE, 15), new FluidStack(Fluids.AMAT, 5)) // do we kick the antimatter requirement or maybe change it?
+				.inputFluids(new FluidStack(Fluids.BALEFIRE, 15), new FluidStack(Fluids.AMAT, 5)) // do we kick the antimatter requirement or maybe change it? / zuph here, you never acknowledged this bullshit
 				.outputItems(new ItemStack(ModItems.powder_balefire)));
 
 		// high fuel, high ignition point
@@ -119,6 +130,16 @@ public class FusionRecipes extends GenericRecipes<FusionRecipe> {
 				.setPower(solenoid).setDuration(100)
 				.inputFluids(new FluidStack(Fluids.STELLAR_FLUX, 5))
 				.outputItems(new ItemStack(ModItems.powder_gold))); // eough
+
+		
+		// oh shit
+		// too manyMHE/s to WAY TO MANYGHE/s
+		this.register((FusionRecipe) new FusionRecipe("fus.schrab").setInputEnergy(45_000_000).setOutputEnergy(75_000_000).setOutputFlux(breederCapacity / 0.2)
+				.setRGB(0.84F, 0.20F, 0.58F) // Euphemium pink
+				.setNamed().setIcon(new ItemStack(ModItems.fluid_tank_lead_full, 1, Fluids.SAS3.getID()))
+				.setPower(solenoidSchrab).setDuration(5000)
+				.inputFluids(new FluidStack(Fluids.SAS3, 20, 5),new FluidStack(Fluids.ASCHRAB, 10)) // balance
+				.outputItems(new ItemStack(ModItems.nugget_euphemium))); // my balls
 	}
 
 	@Override
